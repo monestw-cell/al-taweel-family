@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المشرفين - عائلة الطويل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            min-height: 500px;
+        }
+
+        /* Login Screen */
+        #login-section {
+            max-width: 400px;
+            margin: 4rem auto;
+            text-align: center;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+        .tab:hover { color: var(--primary-color); }
+        .tab.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: -2px;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Tables & Lists */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: right;
+        }
+        .data-table th { background-color: var(--primary-light); color: var(--text-dark); }
+        
+        .action-btn {
+            padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; color: white;
+            margin-left: 5px; font-family: inherit; font-size: 0.85rem;
+        }
+        .btn-delete { background-color: #dc3545; }
+        .btn-edit { background-color: #ffc107; color: #000; }
+        .btn-add { background-color: #28a745; margin-bottom: 15px;}
+        .btn-logout { background-color: #6c757d; float: left; margin-top: -50px; }
+
+        /* Forms */
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 10px; border: 1px solid var(--border-color);
+            border-radius: 5px; font-family: var(--font-family); background: var(--bg-light); color: var(--text-dark);
+        }
+        .btn-submit {
+            background-color: var(--primary-color); color: #fff; padding: 10px 20px;
+            border: none; border-radius: 5px; cursor: pointer; width: 100%;
+        }
+
+        .message { padding: 10px; margin-bottom: 15px; border-radius: 5px; display: none; }
+        .message.success { background-color: #d4edda; color: #155724; display: block; }
+        .message.error { background-color: #f8d7da; color: #721c24; display: block; }
+    </style>
+</head>
+<body>
+    <header class="header" id="main-header"></header>
+
+    <section class="section">
+        <div class="admin-container">
+            <h2 class="section-title">لوحة التحكم للإدارة</h2>
+            <div id="status-msg" class="message"></div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" style="display: block;">
+                <button class="action-btn btn-logout" onclick="logout()">تسجيل الخروج</button>
+                
+                <div class="tabs">
+                    <div class="tab active" onclick="switchTab('members')">الأفراد</div>
+                    <div class="tab" onclick="switchTab('news')">الأخبار</div>
+                    <div class="tab" onclick="switchTab('gallery')">الصور</div>
+                    <div class="tab" onclick="switchTab('about')">تاريخ العائلة</div>
+                </div>
+
+                <!-- Members Tab -->
+                <div id="tab-members" class="tab-content active">
+                    <h3>إدارة أفراد العائلة</h3>
+                    <form id="member-form" style="background: var(--bg-light); padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                        <input type="hidden" id="m-id">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group"><label>الاسم</label><input type="text" id="m-name" required></div>
+                            <div class="form-group"><label>المهنة</label><input type="text" id="m-job"></div>
+                            <div class="form-group"><label>المدينة</label><input type="text" id="m-city"></div>
+                            <div class="form-group"><label>تاريخ الميلاد</label><input type="text" id="m-birth"></div>
+                            <div class="form-group"><label>معرف الأب (لشجرة العائلة)</label><input type="number" id="m-parent"></div>
+                            <div class="form-group"><label>رابط الصورة الشخصية</label><input type="text" id="m-image"></div>
+                            <div class="form-group" style="grid-column: 1/-1;"><label>تفاصيل إضافية</label><textarea id="m-details"></textarea></div>
+                        </div>
+                        <button type="submit" class="btn-submit btn-add" id="m-submit-btn">حفظ البيانات</button>
+                        <button type="button" class="btn-submit" style="background: gray; margin-top: 5px;" onclick="resetMemberForm()">إلغاء التعديل</button>
+                    </form>
+
+                    <table class="data-table">
+                        <thead><tr><th>ID</th><th>الاسم</th><th>المهنة</th><th>إجراءات</th></tr></thead>
+                        <tbody id="members-list"></tbody>
+                    </table>
+                </div>
+
+                <!-- News Tab -->
+                <div id="tab-news" class="tab-content">
+                    <h3>إدارة الأخبار</h3>
+                    <form id="news-form" style="background: var(--bg-light); padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                        <input type="hidden" id="n-id">
+                        <div class="form-group"><label>العنوان</label><input type="text" id="n-title" required></div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group"><label>التاريخ</label><input type="text" id="n-date" required></div>
+                            <div class="form-group"><label>النوع</label><select id="n-type"><option value="event">مناسبة</option><option value="congrats">تهنئة</option><option value="general">عام</option><option value="obituary">وفاة</option></select></div>
+                        </div>
+                        <div class="form-group"><label>رابط صورة الخبر (اختياري)</label><input type="text" id="n-image"></div>
+                        <div class="form-group"><label>التفاصيل</label><textarea id="n-content" rows="3" required></textarea></div>
+                        <button type="submit" class="btn-submit btn-add">حفظ الخبر</button>
+                        <button type="button" class="btn-submit" style="background: gray; margin-top: 5px;" onclick="resetNewsForm()">إلغاء التعديل</button>
+                    </form>
+                    <table class="data-table">
+                        <thead><tr><th>العنوان</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+                        <tbody id="news-list"></tbody>
+                    </table>
+                </div>
+
+                <!-- Gallery Tab -->
+                <div id="tab-gallery" class="tab-content">
+                    <h3>إدارة الصور</h3>
+                    <form id="gallery-form" style="background: var(--bg-light); padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                        <div class="form-group"><label>رابط الصورة (URL)</label><input type="text" id="g-url" required></div>
+                        <div class="form-group"><label>العنوان</label><input type="text" id="g-title" required></div>
+                        <button type="submit" class="btn-submit btn-add">إضافة صورة</button>
+                    </form>
+                    <div id="gallery-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px;"></div>
+                </div>
+
+                <!-- About Tab -->
+                <div id="tab-about" class="tab-content">
+                    <h3>معلومات وتاريخ العائلة</h3>
+                    <form id="about-form" style="background: var(--bg-light); padding: 15px; border-radius: 5px;">
+                        <div class="form-group"><label>تاريخ العائلة</label><textarea id="a-history" rows="4"></textarea></div>
+                        <div class="form-group"><label>الأصول</label><textarea id="a-origin" rows="3"></textarea></div>
+                        <div class="form-group"><label>مناطق الانتشار</label><textarea id="a-distribution" rows="3"></textarea></div>
+                        <button type="submit" class="btn-submit btn-add">حفظ التعديلات</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script>
+        const statusMsg = document.getElementById('status-msg');
+        let token = localStorage.getItem('adminToken');
+
+        // ==== Utils ====
+        function showMessage(msg, isError = false) {
+            statusMsg.textContent = msg;
+            statusMsg.className = 'message ' + (isError ? 'error' : 'success');
+            setTimeout(() => { statusMsg.style.display = 'none'; }, 3000);
+        }
+
+        function authHeaders() {
+            return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` };
+        }
+
+        // ==== Login & UI ====
+        if(!token) {
+            window.location.href = 'login.html';
+        } else {
+            showDashboard();
+        }
+
+        function logout() {
+            localStorage.removeItem('adminToken');
+            window.location.href = 'login.html';
+        }
+
+        function showDashboard() {
+            loadMembers();
+            loadNews();
+            loadGallery();
+            loadAbout();
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+
+        // ==== Members ====
+        async function loadMembers() {
+            const res = await fetch('/api/directory');
+            const members = await res.json();
+            const list = document.getElementById('members-list');
+            list.innerHTML = '';
+            members.forEach(m => {
+                list.innerHTML += `<tr>
+                    <td>${m.id}</td>
+                    <td>${m.name}</td>
+                    <td>${m.job || ''}</td>
+                    <td>
+                        <button class="action-btn btn-edit" onclick='editMember(${JSON.stringify(m).replace(/'/g, "&#39;")})'>تعديل</button>
+                        <button class="action-btn btn-delete" onclick="deleteMember(${m.id})">حذف</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        document.getElementById('member-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('m-id').value;
+            const data = {
+                name: document.getElementById('m-name').value,
+                job: document.getElementById('m-job').value,
+                city: document.getElementById('m-city').value,
+                birthDateGregorian: document.getElementById('m-birth').value,
+                parentId: document.getElementById('m-parent').value,
+                image: document.getElementById('m-image').value,
+                details: document.getElementById('m-details').value
+            };
+            
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/api/members/${id}` : '/api/members';
+
+            const res = await fetch(url, { method, headers: authHeaders(), body: JSON.stringify(data) });
+            if(res.ok) {
+                showMessage(id ? 'تم تعديل الفرد' : 'تم إضافة الفرد');
+                resetMemberForm();
+                loadMembers();
+            } else {
+                showMessage((await res.json()).error, true);
+            }
+        });
+
+        function editMember(m) {
+            document.getElementById('m-id').value = m.id;
+            document.getElementById('m-name').value = m.name;
+            document.getElementById('m-job').value = m.job || '';
+            document.getElementById('m-city').value = m.city || '';
+            document.getElementById('m-birth').value = m.birthDateGregorian || '';
+            document.getElementById('m-parent').value = m.parentId || '';
+            document.getElementById('m-image').value = m.image || '';
+            document.getElementById('m-details').value = m.details || '';
+            document.getElementById('m-submit-btn').textContent = 'تحديث الفرد';
+            window.scrollTo(0, 0);
+        }
+
+        function resetMemberForm() {
+            document.getElementById('member-form').reset();
+            document.getElementById('m-id').value = '';
+            document.getElementById('m-submit-btn').textContent = 'إضافة الفرد';
+        }
+
+        async function deleteMember(id) {
+            if(!confirm('هل أنت متأكد من حذف هذا الفرد؟')) return;
+            const res = await fetch(`/api/members/${id}`, { method: 'DELETE', headers: authHeaders() });
+            if(res.ok) { showMessage('تم الحذف'); loadMembers(); }
+        }
+
+        // ==== News ====
+        async function loadNews() {
+            const res = await fetch('/api/news');
+            const news = await res.json();
+            const list = document.getElementById('news-list');
+            list.innerHTML = '';
+            news.forEach(n => {
+                list.innerHTML += `<tr>
+                    <td>${n.title}</td>
+                    <td>${n.date}</td>
+                    <td>
+                        <button class="action-btn btn-edit" onclick='editNews(${JSON.stringify(n).replace(/'/g, "&#39;")})'>تعديل</button>
+                        <button class="action-btn btn-delete" onclick="deleteNews(${n.id})">حذف</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        document.getElementById('news-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('n-id').value;
+            const data = {
+                title: document.getElementById('n-title').value,
+                date: document.getElementById('n-date').value,
+                type: document.getElementById('n-type').value,
+                content: document.getElementById('n-content').value,
+                image: document.getElementById('n-image').value
+            };
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `/api/news/${id}` : '/api/news';
+
+            const res = await fetch(url, { method, headers: authHeaders(), body: JSON.stringify(data) });
+            if(res.ok) { showMessage('تم حفظ الخبر'); resetNewsForm(); loadNews(); }
+        });
+
+        function editNews(n) {
+            document.getElementById('n-id').value = n.id;
+            document.getElementById('n-title').value = n.title;
+            document.getElementById('n-date').value = n.date;
+            document.getElementById('n-type').value = n.type;
+            document.getElementById('n-content').value = n.content;
+            document.getElementById('n-image').value = n.image || '';
+            window.scrollTo(0, 0);
+        }
+        function resetNewsForm() { document.getElementById('news-form').reset(); document.getElementById('n-id').value = ''; }
+
+        async function deleteNews(id) {
+            if(!confirm('تأكيد الحذف؟')) return;
+            await fetch(`/api/news/${id}`, { method: 'DELETE', headers: authHeaders() });
+            loadNews();
+        }
+
+        // ==== Gallery ====
+        async function loadGallery() {
+            const res = await fetch('/api/gallery');
+            const images = await res.json();
+            const list = document.getElementById('gallery-list');
+            list.innerHTML = '';
+            images.forEach(img => {
+                list.innerHTML += `<div style="border: 1px solid #ddd; padding: 5px; text-align: center;">
+                    <img src="${img.url}" style="width: 100%; height: 100px; object-fit: cover;">
+                    <div style="font-size: 0.8rem; margin: 5px 0;">${img.title}</div>
+                    <button class="action-btn btn-delete" onclick="deleteGallery(${img.id})">حذف</button>
+                </div>`;
+            });
+        }
+
+        document.getElementById('gallery-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = { url: document.getElementById('g-url').value, title: document.getElementById('g-title').value };
+            const res = await fetch('/api/gallery', { method: 'POST', headers: authHeaders(), body: JSON.stringify(data) });
+            if(res.ok) { showMessage('تم إضافة الصورة'); e.target.reset(); loadGallery(); }
+        });
+
+        async function deleteGallery(id) {
+            if(!confirm('تأكيد الحذف؟')) return;
+            await fetch(`/api/gallery/${id}`, { method: 'DELETE', headers: authHeaders() });
+            loadGallery();
+        }
+
+        // ==== About ====
+        async function loadAbout() {
+            const res = await fetch('/api/about');
+            const about = await res.json();
+            document.getElementById('a-history').value = about.history || '';
+            document.getElementById('a-origin').value = about.origin || '';
+            document.getElementById('a-distribution').value = about.distribution || '';
+        }
+
+        document.getElementById('about-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                history: document.getElementById('a-history').value,
+                origin: document.getElementById('a-origin').value,
+                distribution: document.getElementById('a-distribution').value
+            };
+            const res = await fetch('/api/about', { method: 'PUT', headers: authHeaders(), body: JSON.stringify(data) });
+            if(res.ok) showMessage('تم تحديث النبذة بنجاح');
+        });
+    </script>
+</body>
+</html>

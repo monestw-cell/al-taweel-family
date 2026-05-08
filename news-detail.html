@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الخبر - عائلة الطويل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .news-detail-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .news-header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 20px;
+        }
+        .news-title {
+            font-family: var(--font-calligraphy);
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        .news-meta-large {
+            display: flex;
+            gap: 20px;
+            color: var(--text-light);
+            font-size: 1rem;
+            align-items: center;
+        }
+        .news-type-badge {
+            padding: 4px 12px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .news-main-img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .news-content {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--text-dark);
+            text-align: justify;
+            white-space: pre-wrap;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .share-box {
+            margin-top: 50px;
+            padding: 20px;
+            background: var(--bg-light);
+            border-right: 5px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        [data-theme="dark"] .news-content { color: var(--text-dark); }
+        [data-theme="dark"] .share-box { background: var(--bg-white); }
+    </style>
+</head>
+<body>
+    <!-- Header injected by main.js -->
+
+    <div class="news-detail-container">
+        <a href="news.html" class="back-btn">← العودة للأخبار</a>
+        
+        <div id="news-content-area">
+            <div style="text-align:center; padding:100px; color:#aaa;">جاري تحميل الخبر...</div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        const TYPE_LABELS = { congrats:'تهنئة 🎉', event:'مناسبة 📅', general:'عام 📌', obituary:'وفاة 🤲' };
+        const TYPE_COLORS = { congrats:'#27ae60', event:'#2980b9', general:'#7f8c8d', obituary:'#555' };
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const area = document.getElementById('news-content-area');
+
+            if (!id || id === 'undefined') {
+                area.innerHTML = '<div style="text-align:center; padding:100px;">خطأ: لم يتم تحديد الخبر بشكل صحيح.</div>';
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/news/${id}`);
+                if (!res.ok) throw new Error('Network response was not ok');
+                const news = await res.json();
+
+                if (news.error) {
+                    area.innerHTML = `<div style="text-align:center; padding:100px;">${news.error}</div>`;
+                    return;
+                }
+
+                document.title = `${news.title} - عائلة الطويل`;
+
+                area.innerHTML = `
+                    <header class="news-header">
+                        <div class="news-meta-large">
+                            <span class="news-type-badge" style="background:${TYPE_COLORS[news.type]||'#777'}">
+                                ${TYPE_LABELS[news.type]||'خبر'}
+                            </span>
+                            <span>📅 ${news.date || ''}</span>
+                        </div>
+                        <h1 class="news-title">${news.title}</h1>
+                    </header>
+
+                    ${news.image ? `<img src="${news.image}" class="news-main-img" alt="${news.title}" onerror="this.style.display='none'">` : ''}
+
+                    <article class="news-content">
+                        ${news.content || 'لا يوجد محتوى لهذا الخبر حالياً.'}
+                    </article>
+
+                    <div class="share-box">
+                        <span>هل أعجبك الخبر؟ شاركه مع أفراد العائلة</span>
+                        <div style="display:flex; gap:10px;">
+                            <button onclick="window.print()" style="padding:5px 15px; cursor:pointer; background:#eee; border:1px solid #ccc; border-radius:4px;">طباعة 🖨️</button>
+                        </div>
+                    </div>
+                `;
+
+            } catch (e) {
+                console.error("News load error:", e);
+                area.innerHTML = '<div style="text-align:center; padding:100px;">حدث خطأ أثناء تحميل الخبر. تأكد من وجود الخبر في قاعدة البيانات.</div>';
+            }
+        });
+    </script>
+</body>
+</html>

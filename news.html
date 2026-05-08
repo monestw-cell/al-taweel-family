@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أخبار العائلة - عائلة الطويل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-hero { background:linear-gradient(135deg,#1a1a2e,#0f3460); color:white; padding:45px 20px; text-align:center; border-bottom:4px solid var(--secondary-color); }
+        .page-hero h1 { font-family:var(--font-calligraphy); font-size:2.6rem; margin:0 0 8px; }
+        .page-hero p { margin:0; opacity:0.8; }
+        .filter-bar { background:white; border-bottom:1px solid var(--border-color); padding:12px 20px; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+        .filter-bar-inner { max-width:1200px; margin:0 auto; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+        .filter-tabs { display:flex; border:1px solid var(--border-color); overflow:hidden; }
+        .filter-tab { padding:8px 16px; background:white; border:none; border-left:1px solid var(--border-color); cursor:pointer; font-size:0.85rem; font-family:var(--font-family); color:var(--text-light); transition:all 0.2s; }
+        .filter-tab:first-child { border-left:none; }
+        .filter-tab.active { background:var(--secondary-color); color:white; }
+        .news-wrapper { max-width:1200px; margin:25px auto; padding:0 15px; display:grid; grid-template-columns:1fr 290px; gap:25px; }
+        @media(max-width:900px){.news-wrapper{grid-template-columns:1fr;}}
+        .news-featured { display:block; text-decoration:none; color:inherit; background:white; border:1px solid var(--border-color); margin-bottom:18px; transition:box-shadow 0.2s; }
+        .news-featured:hover { box-shadow:0 4px 20px rgba(0,0,0,0.1); }
+        .news-featured-img { width:100%; height:300px; object-fit:cover; display:block; }
+        .news-featured-body { padding:18px; }
+        .news-featured-title { font-size:1.4rem; font-weight:bold; color:var(--text-dark); font-family:var(--font-calligraphy); line-height:1.5; margin:0 0 8px; }
+        .news-featured:hover .news-featured-title { color:var(--primary-color); }
+        .news-list-item { display:flex; gap:12px; padding:14px 0; border-bottom:1px solid #f0f0f0; text-decoration:none; color:inherit; }
+        .news-list-item:hover .news-list-title { color:var(--primary-color); }
+        .news-list-img { width:110px; height:82px; object-fit:cover; flex-shrink:0; }
+        .news-list-title { font-size:0.92rem; font-weight:bold; color:var(--text-dark); line-height:1.5; display:block; margin:4px 0; }
+        .type-badge { padding:1px 8px; font-size:0.72rem; color:white; display:inline-block; }
+        .meta-date { font-size:0.75rem; color:#aaa; }
+        .news-excerpt { font-size:0.82rem; color:var(--text-light); line-height:1.6; }
+        .badge-general { background:#7f8c8d; } .badge-congrats { background:#27ae60; }
+        .badge-event { background:#2980b9; } .badge-obituary { background:#555; }
+        .widget { background:white; border:1px solid var(--border-color); margin-bottom:16px; }
+        .widget-hd { background:var(--primary-color); color:white; padding:10px 14px; font-weight:bold; font-size:0.9rem; }
+        .widget-body { padding:0 12px; }
+        .sidebar-item { display:flex; gap:10px; padding:10px 0; border-bottom:1px solid #f5f5f5; text-decoration:none; color:inherit; }
+        .sidebar-item:last-child{border:none;} .sidebar-img { width:65px; height:52px; object-fit:cover; flex-shrink:0; }
+        .sidebar-title { font-size:0.82rem; font-weight:bold; color:var(--text-dark); line-height:1.4; }
+        .sidebar-item:hover .sidebar-title { color:var(--primary-color); }
+        [data-theme="dark"] .filter-bar,.widget,.news-featured { background:var(--bg-white); }
+    </style>
+</head>
+<body>
+    <div class="page-hero">
+        <h1>📰 أخبار ومناسبات العائلة</h1>
+        <p>آخر الأخبار والأحداث والمناسبات في عائلة الطويل</p>
+    </div>
+    <div class="filter-bar">
+        <div class="filter-bar-inner">
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterNews('all',this)">الكل</button>
+                <button class="filter-tab" onclick="filterNews('general',this)">📌 عام</button>
+                <button class="filter-tab" onclick="filterNews('congrats',this)">🎉 تهانٍ</button>
+                <button class="filter-tab" onclick="filterNews('event',this)">📅 مناسبات</button>
+                <button class="filter-tab" onclick="filterNews('obituary',this)">🤲 وفيات</button>
+            </div>
+            <span id="results-info" style="font-size:0.82rem;color:var(--text-light);margin-right:auto;"></span>
+        </div>
+    </div>
+    <div class="news-wrapper">
+        <div>
+            <div id="featured-area"></div>
+            <div id="news-list"></div>
+        </div>
+        <div>
+            <div class="widget">
+                <div class="widget-hd">🔥 أحدث الأخبار</div>
+                <div class="widget-body" id="sidebar-latest"></div>
+            </div>
+            <div class="widget">
+                <div class="widget-hd">🗂️ حسب النوع</div>
+                <div class="widget-body" style="padding:12px;" id="sidebar-counts"></div>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+        const FB=['https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600&q=80','https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&q=80','https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80','https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=600&q=80','https://images.unsplash.com/photo-1473186505569-9c61870c11f9?w=600&q=80','https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=600&q=80','https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=80','https://images.unsplash.com/photo-1573164713988-8665fc963095?w=600&q=80'];
+        const TYPE={general:{l:'عام 📌',c:'badge-general'},congrats:{l:'تهنئة 🎉',c:'badge-congrats'},event:{l:'مناسبة 📅',c:'badge-event'},obituary:{l:'وفاة 🤲',c:'badge-obituary'}};
+        const img=(n,i)=>n.image||FB[i%FB.length];
+        let allNews=[];
+        function renderNews(data){
+            document.getElementById('results-info').textContent=data.length+' خبر';
+            if(!data.length){document.getElementById('featured-area').innerHTML='';document.getElementById('news-list').innerHTML='<div style="text-align:center;padding:60px;color:#aaa;"><div style="font-size:3rem">📭</div><p>لا توجد أخبار</p></div>';return;}
+            const f=data[0],ft=TYPE[f.type]||TYPE.general;
+            document.getElementById('featured-area').innerHTML=`<a href="news-detail.html?id=${f.id}" class="news-featured"><img class="news-featured-img" src="${img(f,0)}" alt="${f.title}"><div class="news-featured-body"><div style="margin-bottom:8px;"><span class="type-badge ${ft.c}">${ft.l}</span> <span class="meta-date">📅 ${f.date||''}</span></div><div class="news-featured-title">${f.title}</div><div style="font-size:0.9rem;color:var(--text-light);line-height:1.7;margin:8px 0;">${(f.content||'').substring(0,220)}...</div><span style="font-size:0.85rem;color:var(--primary-color);">قراءة المزيد ←</span></div></a>`;
+            document.getElementById('news-list').innerHTML=data.slice(1).map((n,i)=>{const t=TYPE[n.type]||TYPE.general;return`<a href="news-detail.html?id=${n.id}" class="news-list-item"><img class="news-list-img" src="${img(n,i+1)}" alt="${n.title}"><div><span class="type-badge ${t.c}">${t.l}</span> <span class="meta-date">📅 ${n.date||''}</span><span class="news-list-title">${n.title}</span><div class="news-excerpt">${(n.content||'').substring(0,100)}...</div></div></a>`;}).join('');
+        }
+        window.filterNews=(type,btn)=>{document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderNews(type==='all'?allNews:allNews.filter(n=>n.type===type));};
+        document.addEventListener('DOMContentLoaded',async()=>{
+            try{
+                allNews=await(await fetch('/api/news')).json();
+                renderNews(allNews);
+                const sl=document.getElementById('sidebar-latest');
+                allNews.slice(0,5).forEach((n,i)=>{sl.innerHTML+=`<a href="news-detail.html?id=${n.id}" class="sidebar-item"><img class="sidebar-img" src="${img(n,i)}" alt="${n.title}"><div><div class="sidebar-title">${n.title}</div><span class="meta-date" style="font-size:0.7rem">📅 ${n.date||''}</span></div></a>`;});
+                const counts={};allNews.forEach(n=>{counts[n.type]=(counts[n.type]||0)+1;});
+                const sc=document.getElementById('sidebar-counts');
+                Object.entries(counts).forEach(([type,cnt])=>{const t=TYPE[type]||TYPE.general;sc.innerHTML+=`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:0.85rem;"><span>${t.l}</span><span style="background:var(--primary-color);color:white;padding:1px 8px;font-size:0.75rem;">${cnt}</span></div>`;});
+            }catch(e){document.getElementById('news-list').innerHTML='<p style="color:red;padding:20px;">حدث خطأ في التحميل</p>';}
+        });
+    </script>
+</body>
+</html>

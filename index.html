@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة عائلة الطويل الإخبارية</title>
+    <meta name="description" content="الموقع الرسمي لعائلة الطويل - أخبار ومناسبات وشجرة العائلة">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .portal-wrapper { max-width: 1200px; margin: 0 auto; padding: 15px; }
+
+        /* Breaking News Ticker */
+        .breaking-bar {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0;
+            display: flex;
+            align-items: stretch;
+            font-size: 0.9rem;
+            overflow: hidden;
+            height: 36px;
+        }
+        .breaking-label {
+            background: #900;
+            padding: 0 14px;
+            white-space: nowrap;
+            font-weight: bold;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .breaking-ticker-wrap {
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .breaking-text {
+            white-space: nowrap;
+            display: inline-block;
+            animation: scrollRight 40s linear infinite;
+            will-change: transform;
+        }
+        @keyframes scrollRight {
+            0%   { transform: translateX(-100%); }
+            100% { transform: translateX(100vw); }
+        }
+
+        /* Hero Grid */
+        .hero-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 4px; margin-bottom: 20px; }
+        @media(max-width:900px){.hero-grid{grid-template-columns:repeat(2,1fr);}}
+        @media(max-width:600px){.hero-grid{grid-template-columns:1fr;}}
+
+        .hero-card { position:relative; height:210px; display:block; text-decoration:none; overflow:hidden; background:#ccc; }
+        .hero-card img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; display:block; }
+        .hero-card:hover img { transform:scale(1.06); }
+        .hero-overlay { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent,rgba(0,0,0,0.85)); padding:25px 12px 10px; }
+        .hero-title { color:#fff; font-size:0.92rem; font-weight:bold; line-height:1.5; margin:0; }
+        .hero-badge { position:absolute; top:8px; right:8px; background:var(--secondary-color); color:white; padding:1px 8px; font-size:0.7rem; font-weight:bold; }
+        .hero-type-badge { position:absolute; top:8px; left:8px; padding:2px 8px; font-size:0.7rem; color:white; }
+
+        /* Split Layout */
+        .split-layout { display:grid; grid-template-columns:1fr 300px; gap:20px; }
+        @media(max-width:900px){.split-layout{grid-template-columns:1fr;}}
+
+        /* Section Headers */
+        .section-hd { border-bottom:1px solid #ddd; margin-bottom:14px; padding-bottom:0; }
+        .section-hd-inner {
+            display:inline-block; font-size:1.1rem; font-weight:bold;
+            padding-bottom:6px; margin-bottom:-1px;
+            border-bottom:3px solid var(--secondary-color); color:#1a1a1a;
+        }
+        .section-hd-inner::before { content:'★'; color:var(--secondary-color); margin-left:7px; }
+        .section-hd-more { float:left; font-size:0.75rem; color:var(--primary-color); text-decoration:none; padding-bottom:6px; }
+
+        /* News Cards */
+        .news-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:25px; }
+        @media(max-width:600px){.news-grid-2{grid-template-columns:1fr;}}
+        .news-card { background:#fff; border:1px solid #e8e8e8; display:flex; flex-direction:column; }
+        .news-card-img { width:100%; height:170px; object-fit:cover; display:block; }
+        .news-card-body { padding:10px; flex:1; }
+        .news-card-title { font-size:0.9rem; font-weight:bold; color:#1a1a1a; line-height:1.5; margin-bottom:6px; text-decoration:none; display:block; }
+        .news-card-title:hover { color:var(--primary-color); }
+        .news-card-meta { font-size:0.72rem; color:#999; }
+        .news-type-tag { display:inline-block; padding:1px 7px; font-size:0.7rem; color:white; margin-bottom:5px; }
+
+        /* Obituaries */
+        .obituary-list { display:flex; flex-direction:column; gap:12px; margin-bottom:25px; }
+        .obituary-item { display:flex; gap:10px; background:#fff; border:1px solid #e8e8e8; padding:10px; align-items:center; }
+        .obituary-item img { width:90px; height:70px; object-fit:cover; flex-shrink:0; }
+        .obituary-title { font-size:0.9rem; font-weight:bold; color:#333; margin-bottom:4px; }
+        .obituary-quran { font-size:0.78rem; color:#555; font-style:italic; }
+
+        /* Sidebar */
+        .sidebar { display:flex; flex-direction:column; gap:16px; }
+        .widget { background:#fff; border:1px solid #e8e8e8; }
+        .widget-hd { background:var(--primary-color); color:white; padding:8px 12px; font-weight:bold; font-size:0.9rem; }
+        .widget-body { padding:12px; }
+
+        .member-item { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #f0f0f0; text-decoration:none; color:inherit; }
+        .member-item:last-child { border-bottom:none; }
+        .member-avatar { width:42px; height:42px; border-radius:50%; object-fit:cover; flex-shrink:0; border:2px solid var(--primary-color); }
+        .member-name { font-size:0.85rem; font-weight:bold; color:#1a1a1a; }
+        .member-job { font-size:0.72rem; color:#888; }
+
+        .quick-link { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid #f0f0f0; font-size:0.85rem; color:#333; text-decoration:none; }
+        .quick-link:last-child { border-bottom:none; }
+        .quick-link:hover { color:var(--primary-color); }
+
+        /* Bottom Gallery */
+        .bottom-gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:5px; margin-bottom:30px; }
+        @media(max-width:700px){.bottom-gallery{grid-template-columns:1fr 1fr;}}
+        .gallery-thumb { position:relative; height:200px; overflow:hidden; }
+        .gallery-thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.4s; }
+        .gallery-thumb:hover img { transform:scale(1.05); }
+        .gallery-caption { position:absolute; bottom:0; left:0; right:0; background:rgba(0,0,0,0.65); color:#fff; padding:6px 10px; font-size:0.8rem; }
+
+        .clearfix::after { content:''; display:block; clear:both; }
+    </style>
+</head>
+<body>
+
+    <!-- Header injected by main.js -->
+
+    <!-- Breaking News Ticker -->
+    <div class="breaking-bar" id="breaking-bar" style="display:none;">
+        <span class="breaking-label">⚡ عاجل</span>
+        <div class="breaking-ticker-wrap">
+            <span class="breaking-text" id="breaking-text"></span>
+        </div>
+    </div>
+
+    <div class="portal-wrapper">
+
+        <!-- Hero Grid -->
+        <div class="hero-grid" id="hero-grid">
+            <div style="grid-column:1/-1;text-align:center;padding:40px;color:#aaa;">⏳ جاري تحميل الأخبار...</div>
+        </div>
+
+        <!-- Split Layout -->
+        <div class="split-layout">
+
+            <!-- Main Column -->
+            <div>
+                <div class="section-hd clearfix">
+                    <span class="section-hd-inner">أحدث الأخبار العائلية</span>
+                    <a href="news.html" class="section-hd-more">المزيد »</a>
+                </div>
+                <div class="news-grid-2" id="latest-news"></div>
+
+                <div class="section-hd clearfix">
+                    <span class="section-hd-inner" style="border-bottom-color:#2980b9;color:#2980b9;">أفراح ومناسبات 🎉</span>
+                    <a href="news.html" class="section-hd-more">المزيد »</a>
+                </div>
+                <div class="news-grid-2" id="events-news"></div>
+
+                <div class="section-hd clearfix">
+                    <span class="section-hd-inner" style="border-bottom-color:#555;color:#555;">في ذمة الله 🤲</span>
+                    <a href="news.html" class="section-hd-more">المزيد »</a>
+                </div>
+                <div class="obituary-list" id="obituaries-news"></div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="widget">
+                    <div class="widget-hd">🗂️ أقسام الموقع</div>
+                    <div class="widget-body" style="padding:0 12px;">
+                        <a href="family-tree.html" class="quick-link">شجرة العائلة <span>›</span></a>
+                        <a href="directory.html" class="quick-link">دليل العائلة <span>›</span></a>
+                        <a href="about.html" class="quick-link">تاريخ العائلة <span>›</span></a>
+                        <a href="gallery.html" class="quick-link">ألبوم الصور <span>›</span></a>
+                        <a href="news.html" class="quick-link">الأخبار والمناسبات <span>›</span></a>
+                        <a href="contact.html" class="quick-link">اتصل بنا <span>›</span></a>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-hd">👥 شخصيات من العائلة</div>
+                    <div class="widget-body" style="padding:0 12px;">
+                        <div id="sidebar-members"><div style="color:#aaa;text-align:center;padding:20px;">جاري التحميل...</div></div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-hd">📜 عن عائلة الطويل</div>
+                    <div class="widget-body">
+                        <p id="about-snippet" style="font-size:0.83rem;color:#555;line-height:1.7;margin:0 0 8px 0;"></p>
+                        <a href="about.html" style="font-size:0.8rem;color:var(--primary-color);text-decoration:none;">قراءة التاريخ كاملاً »</a>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-hd">📰 آخر الأخبار</div>
+                    <div class="widget-body" style="padding:0 12px;">
+                        <div id="sidebar-news"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Gallery -->
+        <div class="section-hd clearfix" style="margin-top:15px;">
+            <span class="section-hd-inner">صور من ذاكرة العائلة 📸</span>
+            <a href="gallery.html" class="section-hd-more">كل الصور »</a>
+        </div>
+        <div class="bottom-gallery" id="historical-gallery">
+            <div style="grid-column:1/-1;text-align:center;padding:30px;color:#aaa;">جاري تحميل الصور...</div>
+        </div>
+
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        const TYPE_COLORS = { congrats:'#27ae60', event:'#2980b9', general:'#7f8c8d', obituary:'#555' };
+        const TYPE_LABELS = { congrats:'تهنئة 🎉', event:'مناسبة 📅', general:'عام 📌', obituary:'وفاة 🤲' };
+        const FALLBACK = [
+            'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600&q=80',
+            'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&q=80',
+            'https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600&q=80',
+            'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=600&q=80',
+            'https://images.unsplash.com/photo-1473186505569-9c61870c11f9?w=600&q=80',
+            'https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=600&q=80',
+            'https://images.unsplash.com/photo-1506869640319-fea1a2ab8e9d?w=600&q=80',
+            'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=80',
+            'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=600&q=80',
+            'https://images.unsplash.com/photo-1494809610410-160faaed4de0?w=600&q=80',
+        ];
+        const imgFor = (item, i=0) => item.image || FALLBACK[i % FALLBACK.length];
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const [newsRes, membersRes, aboutRes, galleryRes] = await Promise.all([
+                    fetch('/api/news'), fetch('/api/directory'), fetch('/api/about'), fetch('/api/gallery')
+                ]);
+                const [allNews, members, about, gallery] = await Promise.all([
+                    newsRes.json(), membersRes.json(), aboutRes.json(), galleryRes.json()
+                ]);
+
+                // Breaking Ticker
+                if (allNews.length > 0) {
+                    document.getElementById('breaking-bar').style.display = 'flex';
+                    document.getElementById('breaking-text').innerHTML = allNews.slice(0,10).map(n => `<a href="news-detail.html?id=${n.id}" style="color:white;text-decoration:none;margin-left:20px;">${n.title}</a>`).join(' <span style="opacity:0.5">●</span> ');
+                }
+
+                // Hero Grid
+                const heroEl = document.getElementById('hero-grid');
+                heroEl.innerHTML = '';
+                allNews.slice(0,6).forEach((item,i) => {
+                    const tc = TYPE_COLORS[item.type]||'#777', tl = TYPE_LABELS[item.type]||'';
+                    heroEl.innerHTML += `<a href="news-detail.html?id=${item.id}" class="hero-card">
+                        <img src="${imgFor(item,i)}" alt="${item.title}" loading="lazy">
+                        <span class="hero-badge">عاجل</span>
+                        <span class="hero-type-badge" style="background:${tc};">${tl}</span>
+                        <div class="hero-overlay"><h3 class="hero-title">${item.title}</h3></div>
+                    </a>`;
+                });
+                if (!allNews.length) heroEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#aaa;">لا توجد أخبار</div>';
+
+                // News card helper
+                const card = (n,i) => `<div class="news-card">
+                    <img class="news-card-img" src="${imgFor(n,i)}" alt="${n.title}" loading="lazy">
+                    <div class="news-card-body">
+                        <span class="news-type-tag" style="background:${TYPE_COLORS[n.type]||'#777'};">${TYPE_LABELS[n.type]||''}</span>
+                        <a href="news-detail.html?id=${n.id}" class="news-card-title">${n.title}</a>
+                        <div class="news-card-meta">📅 ${n.date||''}</div>
+                    </div></div>`;
+
+                // Latest - show all non-obituary news
+                const latest = allNews.filter(n => n.type !== 'obituary').slice(0, 4);
+                document.getElementById('latest-news').innerHTML = latest.length ? latest.map((n,i)=>card(n,i)).join('') : '<p style="color:#aaa;grid-column:1/-1">لا توجد أخبار</p>';
+
+                // Events
+                const events = allNews.filter(n => n.type==='event'||n.type==='congrats').slice(0, 4);
+                document.getElementById('events-news').innerHTML = events.length ? events.map((n,i)=>card(n,i+4)).join('') : '<p style="color:#aaa;grid-column:1/-1">لا توجد مناسبات</p>';
+
+                // Obituaries
+                const obit = allNews.filter(n => n.type==='obituary').slice(0,3);
+                const obitEl = document.getElementById('obituaries-news');
+                if (!obit.length) {
+                    obitEl.innerHTML = '<p style="color:#aaa;">لا توجد وفيات - والحمد لله</p>';
+                } else {
+                    obit.forEach((n,i) => {
+                        obitEl.innerHTML += `<div class="obituary-item">
+                            <img src="${imgFor(n,i+7)}" alt="${n.title}">
+                            <div>
+                                <div class="obituary-title">${n.title}</div>
+                                <div class="obituary-quran">إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</div>
+                                <div class="news-card-meta" style="margin-top:4px;">📅 ${n.date||''}</div>
+                            </div></div>`;
+                    });
+                }
+
+                // Sidebar members
+                const sideMembers = document.getElementById('sidebar-members');
+                sideMembers.innerHTML = '';
+                [...members].sort(()=>0.5-Math.random()).slice(0,5).forEach(m => {
+                    const img = m.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(m.name)}&background=0f4c81&color=fff&size=80`;
+                    sideMembers.innerHTML += `<a href="profile.html?name=${encodeURIComponent(m.name)}" class="member-item">
+                        <img class="member-avatar" src="${img}" alt="${m.name}">
+                        <div><div class="member-name">${m.name}</div><div class="member-job">${m.job||m.city||''}</div></div>
+                    </a>`;
+                });
+
+                // About snippet
+                document.getElementById('about-snippet').textContent = (about?.history||'عائلة الطويل عائلة عريقة ذات أصول...').substring(0,200) + '...';
+
+                // Sidebar news list
+                const sideNews = document.getElementById('sidebar-news');
+                sideNews.innerHTML = '';
+                allNews.slice(0,7).forEach(n => {
+                    const tc = TYPE_COLORS[n.type]||'#777';
+                    sideNews.innerHTML += `<div class="quick-link" style="flex-direction:column;align-items:flex-start;padding:8px 0;">
+                        <span style="font-size:0.7rem;color:${tc};margin-bottom:2px;">${TYPE_LABELS[n.type]||''} | ${n.date||''}</span>
+                        <a href="news-detail.html?id=${n.id}" style="font-size:0.82rem;color:#1a1a1a;text-decoration:none;line-height:1.4;">${n.title}</a>
+                    </div>`;
+                });
+
+                // Bottom gallery
+                const galEl = document.getElementById('historical-gallery');
+                galEl.innerHTML = '';
+                const pics = gallery.slice(0,6);
+                const fallbackGal = [
+                    {url:'https://images.unsplash.com/photo-1609220136736-443140cffec6?w=600&q=80',title:'لقاء عائلي سنوي'},
+                    {url:'https://images.unsplash.com/photo-1530519729491-aea5b51d1ee1?w=600&q=80',title:'صورة تذكارية'},
+                    {url:'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600&q=80',title:'مناسبة عائلية'},
+                ];
+                (pics.length ? pics : fallbackGal).forEach(g => {
+                    galEl.innerHTML += `<div class="gallery-thumb">
+                        <img src="${g.url}" alt="${g.title}" loading="lazy">
+                        <div class="gallery-caption">${g.title}</div>
+                    </div>`;
+                });
+
+            } catch(e) { console.error('Portal error:', e); }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الشخصية - عائلة الطويل</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 3px solid var(--border-color);
+            margin: 0 auto 1rem;
+            display: block;
+        }
+        .profile-name {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+        .info-section {
+            margin-bottom: 1.5rem;
+        }
+        .info-header {
+            background-color: #cbf6eb; /* Light cyan/teal from the screenshot */
+            color: #0b5f49;
+            padding: 8px 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        [data-theme="dark"] .info-header {
+            background-color: #1a4a3f;
+            color: #a3f0db;
+        }
+        .info-row {
+            display: flex;
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            flex: 0 0 150px;
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+        .info-value {
+            flex: 1;
+            color: var(--text-dark);
+        }
+        .info-icon {
+            color: var(--primary-color);
+            margin-left: 8px;
+        }
+        .views-counter {
+            text-align: left;
+            margin-top: 2rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    
+    <section class="section">
+        <div class="profile-container" id="profile-content">
+            <!-- سيتم تحميل البيانات هنا -->
+            <div style="text-align:center;">جاري تحميل البيانات...</div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const rawName = urlParams.get('name');
+            const container = document.getElementById('profile-content');
+
+            if (!rawName) {
+                container.innerHTML = '<div style="text-align:center; color:red;">لم يتم تحديد اسم العضو.</div>';
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/members/${encodeURIComponent(rawName)}`);
+                const member = await res.json();
+
+                if (!member) {
+                    container.innerHTML = '<div style="text-align:center; color:red;">لم يتم العثور على بيانات هذا العضو.</div>';
+                    return;
+                }
+
+                // تجهيز البيانات
+                const imageSrc = member.image || 'https://via.placeholder.com/150?text=بدون+صورة';
+                const city = member.city || 'غير متوفر';
+                const job = member.job || 'غير متوفر';
+                const birthDateG = member.birthDateGregorian || 'غير متوفر';
+                const birthDateH = member.birthDateHijri ? `الموافق: ${member.birthDateHijri}` : '';
+                const age = member.age || 'غير متوفر';
+                const birthPlace = member.birthPlace || 'غير متوفر';
+                const wifeName = member.wifeName || 'غير متوفر';
+                const views = member.views || Math.floor(Math.random() * 500) + 100;
+
+                const html = `
+                    <div class="profile-header">
+                        <img src="${imageSrc}" alt="${member.name}" class="profile-img">
+                        <div class="profile-name">${member.name}</div>
+                        <div style="color: var(--text-light);">${member.name}</div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="info-header">
+                            العنوان
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">بلد الاقامة</div>
+                            <div class="info-value"><span class="info-icon">🌍</span> ${city}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">المهنة</div>
+                            <div class="info-value"><span class="info-icon">💼</span> ${job}</div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="info-header">
+                            ℹ️ المعلومات الشخصية
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">تاريخ الميلاد</div>
+                            <div class="info-value"><span class="info-icon">📅</span> ${birthDateG} ${birthDateH}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">العمر</div>
+                            <div class="info-value"><span class="info-icon">🎂</span> ${age}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">مكان الميلاد</div>
+                            <div class="info-value"><span class="info-icon">📍</span> ${birthPlace}</div>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-label">اسم الزوجة</div>
+                            <div class="info-value"><span class="info-icon">💍</span> ${wifeName}</div>
+                        </div>
+                    </div>
+
+                    <div class="views-counter">
+                        👁️ عدد المشاهدات: ${views}
+                    </div>
+                `;
+
+                container.innerHTML = html;
+            } catch (error) {
+                container.innerHTML = '<div style="text-align:center; color:red;">حدث خطأ في جلب بيانات العضو من الخادم.</div>';
+            }
+        });
+    </script>
+</body>
+</html>

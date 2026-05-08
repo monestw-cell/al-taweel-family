@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل العائلة - عائلة الطويل</title>
+    <meta name="description" content="دليل أفراد عائلة الطويل - ابحث عن أي فرد بالاسم أو المهنة أو البلد">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ===== Page Header ===== */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a6fad 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-cyan);
+        }
+        .page-hero h1 {
+            font-family: var(--font-calligraphy);
+            font-size: 2.5rem;
+            margin: 0 0 8px 0;
+        }
+        .page-hero p { margin: 0; opacity: 0.85; font-size: 0.95rem; }
+
+        /* ===== Search & Filter Bar ===== */
+        .filter-bar {
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .filter-bar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .search-input-wrap {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            background: #f4f4f4;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        .search-input-wrap input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px 14px;
+            font-size: 0.95rem;
+            font-family: var(--font-family);
+            outline: none;
+            direction: rtl;
+        }
+        .search-input-wrap button {
+            background: var(--accent-cyan);
+            border: none;
+            color: white;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .filter-tabs {
+            display: flex;
+            gap: 0;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        .filter-tab {
+            padding: 9px 16px;
+            background: white;
+            border: none;
+            border-left: 1px solid var(--border-color);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: var(--font-family);
+            color: var(--text-light);
+            transition: all 0.2s;
+        }
+        .filter-tab:first-child { border-left: none; }
+        .filter-tab.active, .filter-tab:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        .results-count {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+
+        /* ===== Directory Grid ===== */
+        .directory-wrapper {
+            max-width: 1200px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        /* ===== Member Card ===== */
+        .member-card-pro {
+            background: white;
+            border: 1px solid #e8e8e8;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+        }
+        .member-card-pro:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .member-card-header {
+            background: linear-gradient(135deg, var(--primary-color), #1a6fad);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .member-avatar-pro {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.8);
+            object-fit: cover;
+            margin: 0 auto;
+            display: block;
+            background: white;
+        }
+        .member-avatar-initials {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.8);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            font-family: var(--font-calligraphy);
+        }
+        .member-card-body {
+            padding: 16px;
+            flex: 1;
+        }
+        .member-card-name {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            margin: 0 0 4px 0;
+            line-height: 1.4;
+        }
+        .member-card-sub {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin: 0 0 12px 0;
+        }
+        .member-card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .tag {
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 2px 8px;
+            font-size: 0.72rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .member-card-footer {
+            padding: 10px 16px;
+            border-top: 1px solid #f0f0f0;
+            background: #fafafa;
+            font-size: 0.78rem;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* ===== Empty State ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1/-1;
+            color: var(--text-light);
+        }
+        .empty-state .empty-icon { font-size: 4rem; display: block; margin-bottom: 15px; }
+        .empty-state h3 { margin: 0 0 8px; color: var(--text-dark); }
+
+        /* ===== Alphabet Filter ===== */
+        .alpha-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            justify-content: center;
+            padding: 15px;
+            background: #fafafa;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .alpha-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border-color);
+            background: white;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-calligraphy);
+            transition: all 0.2s;
+        }
+        .alpha-btn:hover, .alpha-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        [data-theme="dark"] .member-card-pro { background: var(--bg-white); border-color: var(--border-color); }
+        [data-theme="dark"] .member-card-footer { background: var(--bg-light); border-color: var(--border-color); }
+        [data-theme="dark"] .filter-bar { background: var(--bg-white); }
+        [data-theme="dark"] .filter-tab { background: var(--bg-white); color: var(--text-light); }
+        [data-theme="dark"] .search-input-wrap { background: var(--bg-light); border-color: var(--border-color); }
+        [data-theme="dark"] .search-input-wrap input { color: var(--text-dark); }
+        [data-theme="dark"] .tag { background: var(--bg-light); border-color: var(--border-color); color: var(--text-light); }
+        [data-theme="dark"] .alpha-filter { background: var(--bg-white); border-color: var(--border-color); }
+        [data-theme="dark"] .alpha-btn { background: var(--bg-white); border-color: var(--border-color); color: var(--text-dark); }
+    </style>
+</head>
+<body>
+
+    <!-- Header injected by main.js -->
+
+    <!-- Page Hero -->
+    <div class="page-hero">
+        <h1>👥 دليل أفراد العائلة</h1>
+        <p>تصفح وابحث في قاعدة بيانات أفراد عائلة الطويل</p>
+    </div>
+
+    <!-- Filter Bar (sticky) -->
+    <div class="filter-bar">
+        <div class="filter-bar-inner">
+            <div class="search-input-wrap">
+                <input type="text" id="search-input" placeholder="🔍 ابحث بالاسم، المهنة، البلد..." oninput="applyFilters()">
+                <button onclick="applyFilters()">بحث</button>
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="setFilter('all', this)">الكل</button>
+                <button class="filter-tab" onclick="setFilter('egypt', this)">مصر</button>
+                <button class="filter-tab" onclick="setFilter('uae', this)">الإمارات</button>
+                <button class="filter-tab" onclick="setFilter('jordan', this)">الأردن</button>
+                <button class="filter-tab" onclick="setFilter('other', this)">أخرى</button>
+            </div>
+            <span class="results-count" id="results-count">جاري التحميل...</span>
+        </div>
+    </div>
+
+    <!-- Alphabet Filter -->
+    <div class="alpha-filter" id="alpha-filter">
+        <button class="alpha-btn active" onclick="setAlpha('', this)">الكل</button>
+    </div>
+
+    <!-- Directory Grid -->
+    <div class="directory-wrapper">
+        <div class="directory-grid" id="directory-grid">
+            <div class="empty-state">
+                <span class="empty-icon">⏳</span>
+                <h3>جاري تحميل الدليل...</h3>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        let allMembers = [];
+        let currentFilter = 'all';
+        let currentAlpha = '';
+
+        // Avatar colors based on first letter
+        const COLORS = ['#e74c3c','#e67e22','#f39c12','#27ae60','#16a085','#2980b9','#8e44ad','#2c3e50','#c0392b','#d35400'];
+        const getColor = (name) => COLORS[name.charCodeAt(0) % COLORS.length];
+
+        function renderGrid(data) {
+            const grid = document.getElementById('directory-grid');
+            const count = document.getElementById('results-count');
+            count.textContent = `${data.length} عضو`;
+
+            if (!data.length) {
+                grid.innerHTML = `<div class="empty-state">
+                    <span class="empty-icon">🔍</span>
+                    <h3>لا توجد نتائج</h3>
+                    <p>جرّب البحث بكلمات مختلفة</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = data.map(m => {
+                const initial = m.name ? m.name.charAt(0) : '؟';
+                const color = getColor(m.name || 'أ');
+                const avatarHTML = m.image
+                    ? `<img class="member-avatar-pro" src="${m.image}" alt="${m.name}">`
+                    : `<div class="member-avatar-initials" style="background:${color};">${initial}</div>`;
+                const tags = [
+                    m.city ? `🏙️ ${m.city}` : '',
+                    m.country ? `🌍 ${m.country}` : '',
+                    m.job ? `💼 ${m.job}` : '',
+                    m.birthdate ? `🎂 ${m.birthdate.split('-')[0]}` : '',
+                ].filter(Boolean);
+
+                return `<a href="profile.html?name=${encodeURIComponent(m.name)}" class="member-card-pro">
+                    <div class="member-card-header">
+                        ${avatarHTML}
+                    </div>
+                    <div class="member-card-body">
+                        <div class="member-card-name">${m.name || 'غير معروف'}</div>
+                        <div class="member-card-sub">${m.nickname || ''}</div>
+                        <div class="member-card-tags">
+                            ${tags.map(t => `<span class="tag">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                    <div class="member-card-footer">
+                        <span>عرض الملف الشخصي</span>
+                        <span>←</span>
+                    </div>
+                </a>`;
+            }).join('');
+        }
+
+        function applyFilters() {
+            const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+
+            let result = allMembers.filter(m => {
+                // Search filter
+                const matchSearch = !q ||
+                    (m.name && m.name.toLowerCase().includes(q)) ||
+                    (m.job && m.job.toLowerCase().includes(q)) ||
+                    (m.city && m.city.toLowerCase().includes(q)) ||
+                    (m.country && m.country.toLowerCase().includes(q));
+
+                // Country tab filter
+                let matchCountry = true;
+                if (currentFilter === 'egypt') matchCountry = m.country === 'مصر' || m.city?.includes('مصر');
+                else if (currentFilter === 'uae') matchCountry = m.country === 'الإمارات' || m.city?.includes('الإمارات') || m.city?.includes('دبي') || m.city?.includes('أبوظبي');
+                else if (currentFilter === 'jordan') matchCountry = m.country === 'الأردن' || m.city?.includes('الأردن');
+                else if (currentFilter === 'other') matchCountry = !['مصر','الإمارات','الأردن'].includes(m.country);
+
+                // Alpha filter
+                const matchAlpha = !currentAlpha || (m.name && m.name.startsWith(currentAlpha));
+
+                return matchSearch && matchCountry && matchAlpha;
+            });
+
+            renderGrid(result);
+        }
+
+        function setFilter(filter, btn) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilters();
+        }
+
+        function setAlpha(letter, btn) {
+            currentAlpha = letter;
+            document.querySelectorAll('.alpha-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilters();
+        }
+
+        // Build alphabet filter from members
+        function buildAlphaFilter(members) {
+            const letters = [...new Set(members.map(m => m.name?.charAt(0)).filter(Boolean))].sort();
+            const wrap = document.getElementById('alpha-filter');
+            letters.forEach(l => {
+                const btn = document.createElement('button');
+                btn.className = 'alpha-btn';
+                btn.textContent = l;
+                btn.onclick = () => setAlpha(l, btn);
+                wrap.appendChild(btn);
+            });
+        }
+
+        // Check for search param from homepage
+        const urlParams = new URLSearchParams(window.location.search);
+        const searchParam = urlParams.get('search');
+        if (searchParam) {
+            document.getElementById('search-input').value = searchParam;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const res = await fetch('/api/directory');
+                allMembers = await res.json();
+                buildAlphaFilter(allMembers);
+                applyFilters();
+            } catch (e) {
+                document.getElementById('directory-grid').innerHTML = `<div class="empty-state">
+                    <span class="empty-icon">⚠️</span>
+                    <h3>حدث خطأ في تحميل الدليل</h3>
+                    <p>تأكد من تشغيل الخادم</p>
+                </div>`;
+            }
+        });
+    </script>
+</body>
+</html>

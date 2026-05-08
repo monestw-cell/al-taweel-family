@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Mirza:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #0f4c81;
+    --primary-light: #f4f6f9;
+    --secondary-color: #e74c3c;
+    --accent-cyan: #00bcd4;
+    --bg-light: #f4f4f4;
+    --bg-white: #ffffff;
+    --text-dark: #1a1a1a;
+    --text-light: #666666;
+    --border-color: #e0e0e0;
+    --top-bar-bg: #2c2c2c;
+    --nav-bg: #00bcd4;
+    --font-family: 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif;
+    --font-calligraphy: 'Mirza', 'Noto Naskh Arabic', serif;
+    --border-radius: 0px;
+    --box-shadow: none;
+}
+
+[data-theme="dark"] {
+    --bg-light: #0d1117;
+    --bg-white: #161b22;
+    --text-dark: #e6edf3;
+    --text-light: #8b949e;
+    --border-color: #30363d;
+    --top-bar-bg: #010409;
+    --nav-bg: #006374;
+    --accent-cyan: #39c0d4;
+}
+
+[data-theme="dark"] .news-card,
+[data-theme="dark"] .widget,
+[data-theme="dark"] .obituary-item {
+    background: var(--bg-white);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .news-card-title,
+[data-theme="dark"] .member-name,
+[data-theme="dark"] .obituary-title {
+    color: var(--text-dark);
+}
+
+[data-theme="dark"] .section-hd {
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .section-hd-inner {
+    color: var(--text-dark) !important;
+}
+
+[data-theme="dark"] .quick-link {
+    color: var(--text-dark);
+    border-bottom-color: var(--border-color);
+}
+
+[data-theme="dark"] .main-nav {
+    background: var(--nav-bg);
+}
+
+[data-theme="dark"] .about-snippet {
+    color: var(--text-light);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--font-family);
+    margin: 0; padding: 0;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    direction: rtl;
+    line-height: 1.7;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+    background: var(--top-bar-bg);
+    color: #ccc;
+    border-bottom: 1px solid #444;
+}
+.top-bar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 15px;
+    gap: 15px;
+}
+
+/* Logo with image + Persian calligraphy text */
+.logo-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+.logo-img-main {
+    height: 72px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+    transition: transform 0.3s;
+    flex-shrink: 0;
+}
+.logo-img-main:hover { transform: scale(1.04); }
+
+.logo-text-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.3;
+}
+.logo-site-name {
+    font-family: 'Mirza', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+    text-shadow:
+        0 0 15px rgba(255,215,0,0.5),
+        2px 2px 4px rgba(0,0,0,0.6);
+    line-height: 1.2;
+}
+.logo-tagline {
+    font-family: 'Mirza', serif;
+    font-size: 0.82rem;
+    color: rgba(255,215,0,0.85);
+    font-weight: 400;
+    letter-spacing: 0.3px;
+}
+
+/* Top Bar Center */
+.top-bar-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.top-info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: #ddd;
+}
+.top-clock { color: var(--accent-cyan); font-weight: bold; font-size: 0.95rem; }
+
+/* Search Bar */
+.top-search {
+    display: flex;
+    align-items: center;
+    background: #444;
+    border: 1px solid #555;
+    overflow: hidden;
+    width: 280px;
+}
+.top-search input {
+    flex: 1; background: transparent; border: none;
+    color: #fff; padding: 5px 10px; font-family: var(--font-family);
+    outline: none; font-size: 0.85rem; direction: rtl;
+}
+.top-search input::placeholder { color: #999; }
+.top-search button {
+    background: var(--accent-cyan); border: none; color: white;
+    padding: 5px 12px; cursor: pointer; font-size: 0.9rem;
+}
+
+/* Top Bar Left */
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+.top-contact-link { color: #ccc; text-decoration: none; font-size: 0.82rem; }
+.top-contact-link:hover { color: var(--accent-cyan); }
+.top-theme-btn { text-decoration: none; font-size: 1.1rem; cursor: pointer; }
+.top-login-btn {
+    background: var(--secondary-color);
+    color: white;
+    padding: 4px 12px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 2px;
+}
+.top-login-btn:hover { background: #c0392b; }
+
+/* ===== MAIN NAV (Cyan Bar) ===== */
+.main-nav {
+    background: var(--accent-cyan);
+    border-bottom: 2px solid #0097a7;
+}
+.main-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+}
+.main-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.88rem;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+    white-space: nowrap;
+    border-left: 1px solid rgba(255,255,255,0.2);
+}
+.main-nav a:last-child { border-left: none; }
+.main-nav a:hover { background: rgba(0,0,0,0.15); }
+.main-nav a.active { background: rgba(0,0,0,0.25); }
+.main-nav a.nav-admin { background: rgba(0,0,0,0.1); }
+
+@media (max-width: 768px) {
+    .top-bar-inner { flex-wrap: wrap; }
+    .top-bar-center { width: 100%; }
+    .top-search { width: 100%; }
+    .main-nav-inner { flex-wrap: wrap; }
+    .main-nav a { padding: 8px 10px; font-size: 0.8rem; }
+    .logo-calligraphy { font-size: 1.6rem; }
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: #222;
+    color: #ccc;
+    text-align: center;
+    padding: 2rem 15px;
+    margin-top: 3rem;
+    border-top: 4px solid var(--accent-cyan);
+}
+footer a { color: #aaa; text-decoration: none; }
+footer a:hover { color: #fff; }
+
+/* ===== SECTIONS ===== */
+.section {
+    padding: 2rem 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.section-title {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    font-family: var(--font-calligraphy);
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-color);
+    position: relative;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 50%;
+    transform: translateX(-50%);
+    width: 60px; height: 3px;
+    background-color: var(--secondary-color);
+}
+
+/* Generic Card */
+.card {
+    background: var(--bg-white);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: #fff; padding: 0.5rem 1rem;
+    text-decoration: none; border: none;
+    cursor: pointer; font-family: var(--font-family);
+}
+.btn:hover { background-color: #0b3d68; }
+
+/* Modals */
+.modal-overlay {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6); z-index: 9999;
+    justify-content: center; align-items: center;
+}
+.modal-overlay.active { display: flex; }
+.modal-content {
+    background: var(--bg-white); padding: 20px;
+    width: 90%; max-width: 500px;
+    border: 1px solid var(--primary-color);
+    position: relative; border-top: 4px solid var(--secondary-color);
+}
+.modal-close {
+    position: absolute; top: 10px; right: 15px;
+    font-size: 1.5rem; cursor: pointer; color: var(--text-light);
+}
+
+/* Portal wrapper */
+.portal-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 15px;
+}
