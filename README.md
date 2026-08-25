@@ -1,75 +1,39 @@
-Al Tawwel Family Website
+# Al-Taweel Family Heritage Portal 🌳📖
 
-The Al Tawwel Family Website is a dedicated digital platform designed to preserve family heritage, strengthen communication among family members, and create a central hub for sharing news, memories, and important events.
+[![Node.js](https://img.shields.io/badge/Backend-Node.js-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![Express](https://img.shields.io/badge/Server-Express-000000?logo=express&logoColor=white)](https://expressjs.com)
+[![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)](https://sqlite.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
----
-
-Overview
-
-The website serves as an online home for the Al Tawwel family, bringing together family history, genealogy, announcements, photographs, and event information in one organized and accessible platform.
-
-Its mission is to strengthen family bonds, celebrate shared heritage, and preserve the family's legacy for future generations.
+A comprehensive family heritage, interactive genealogy tree, news broadcast, and community member directory portal.
 
 ---
 
-Key Features
+## ✨ Features
 
-Family Tree
-
-- Interactive family genealogy system.
-- Organized representation of family branches and generations.
-- Preservation of historical family records.
-
-News & Announcements
-
-- Publish family updates and important announcements.
-- Share achievements, milestones, and special occasions.
-- Keep family members connected and informed.
-
-Events & Gatherings
-
-- Manage and display upcoming family events.
-- Share schedules, locations, and event details.
-- Encourage participation and engagement.
-
-Photo Gallery
-
-- Store and organize family photographs.
-- Create a digital archive of memories and milestones.
-- Easy browsing across different family events and generations.
-
-Member Directory
-
-- Dedicated profiles for family members.
-- Contact and communication features.
-- Secure access to family information.
-
-Responsive Design
-
-- Optimized for desktop, tablet, and mobile devices.
-- Modern and intuitive user experience.
-- Fast and reliable performance.
+- **🌳 Interactive Family Tree:** Visual hierarchy tracking ancestral lineage and multi-generational family trees.
+- **👥 Member Directory:** Searchable community registry with biographical information and contact profiles.
+- **📰 Family News & Announcements:** Community events, graduation announcements, and news feed.
+- **🖼️ Photo & Document Archive:** Historical gallery preserving family heritage documents and photographs.
+- **🔒 Protected Administration Panel:** Secure CRUD management interface for updating family records.
 
 ---
 
-Technology Stack
+## 🚀 Setup & Installation
 
-Component| Technology
-Frontend| HTML, CSS, JavaScript
-Backend| PHP
-Database| MySQL
-Architecture| MVC
-Hosting| Apache / Nginx Compatible
+```bash
+git clone https://github.com/monestw-cell/al-taweel-family.git
+cd al-taweel-family
+npm install
 
----
+# Configure environment variables
+cp .env.example .env
 
-Objectives
-
-- Preserve the heritage and history of the Al Tawwel family.
-- Strengthen communication between family members.
-- Digitally archive important family memories and records.
-- Provide a modern platform for future generations.
+# Start server
+npm start
+```
 
 ---
 
-Built to connect generations, preserve heritage, and strengthen family bonds.
+## 📄 License
+Licensed under the [MIT License](LICENSE).
