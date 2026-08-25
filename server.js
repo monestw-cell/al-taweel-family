@@ -13,11 +13,13 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname)));
 
 // ===== Authentication =====
-const ADMIN_TOKEN = "secret-admin-token-12345";
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin';
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'secure-token-placeholder';
 
 app.post('/api/login', (req, res) => {
     const { username, password } = req.body;
-    if (username === 'mones' && password === '0599') {
+    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
         res.json({ token: ADMIN_TOKEN });
     } else {
         res.status(401).json({ error: "اسم المستخدم أو كلمة المرور غير صحيحة" });
@@ -27,7 +29,7 @@ app.post('/api/login', (req, res) => {
 // Middleware لحماية المسارات
 const requireAuth = (req, res, next) => {
     const authHeader = req.headers.authorization;
-    if (authHeader === `Bearer ${ADMIN_TOKEN}`) {
+    if (authHeader && authHeader === `Bearer ${ADMIN_TOKEN}`) {
         next();
     } else {
         res.status(403).json({ error: "غير مصرح لك بإجراء هذا التعديل" });
